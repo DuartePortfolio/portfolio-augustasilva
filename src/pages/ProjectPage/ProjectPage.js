@@ -1,8 +1,27 @@
 import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { getProjectBySlug, getAdjacentProjects } from '../../data/projects';
+import { getProjectBySlug, getAdjacentProjects, getLocalizedProjectField } from '../../data/projects';
 import { getProjectImage } from '../../utils/projectImages';
+import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../data/siteCopy';
 import './ProjectPage.css';
+
+const sectionTitleMap = {
+  pt: {
+    Resumo: 'Resumo',
+    Objetivos: 'Objetivos',
+    Processo: 'Processo',
+    'Produto Final': 'Produto Final',
+    Extra: 'Extra',
+  },
+  en: {
+    Resumo: 'Summary',
+    Objetivos: 'Objectives',
+    Processo: 'Process',
+    'Produto Final': 'Final Output',
+    Extra: 'Extra',
+  },
+};
 
 const renderContentBlock = (block, index, project) => {
   if (block.type === 'image') {
@@ -36,6 +55,8 @@ const ProjectPage = () => {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
   const { prevProject, nextProject } = getAdjacentProjects(slug);
+  const { language } = useLanguage();
+  const copy = getCopy(language);
   const hasCustomSections = Array.isArray(project?.contentSections) && project.contentSections.length > 0;
 
   if (!project) {
@@ -48,12 +69,25 @@ const ProjectPage = () => {
       <section className="project-header">
         <div className="project-header-grid">
           <div className="project-header-left">
-            <span className="project-category-label">{project.category}</span>
+            <span className="project-category-label">
+              {getLocalizedProjectField(project, language, 'category')}
+            </span>
             <h1 className="project-title">{project.title}</h1>
-            <p className="project-meta">{project.yearLabel || project.type}</p>
+            <p className="project-meta">
+              {getLocalizedProjectField(project, language, 'yearLabel') || getLocalizedProjectField(project, language, 'type')}
+            </p>
+            {Array.isArray(project.technologies) && project.technologies.length > 0 && (
+              <div className="project-tech-tags" aria-label={copy.projectPage.technologies}>
+                {project.technologies.map((technology) => (
+                  <span key={technology} className="project-tech-tag">
+                    {technology}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
           <div className="project-header-right">
-            <p className="project-context">{project.context}</p>
+            <p className="project-context">{getLocalizedProjectField(project, language, 'context')}</p>
           </div>
         </div>
       </section>
@@ -63,7 +97,9 @@ const ProjectPage = () => {
         {hasCustomSections ? (
           project.contentSections.map((section) => (
             <div key={section.title} className="project-section">
-              <h2 className="section-heading">{section.title}</h2>
+              <h2 className="section-heading">
+                {sectionTitleMap[language][section.title] || section.title}
+              </h2>
               <div className="project-section-content">
                 {section.blocks.map((block, index) => renderContentBlock(block, index, project))}
               </div>
@@ -73,14 +109,14 @@ const ProjectPage = () => {
           <>
             {/* Challenge Section */}
             <div className="project-section">
-              <h2 className="section-heading">Desafio</h2>
+              <h2 className="section-heading">{copy.projectPage.summary}</h2>
               <p className="section-text">{project.challenge}</p>
             </div>
 
             {/* Process Section */}
             {project.process && (
               <div className="project-section">
-                <h2 className="section-heading">Processo</h2>
+                <h2 className="section-heading">{copy.projectPage.process}</h2>
                 <p className="section-text">{project.process}</p>
                 {/* Process Images */}
                 <div className="project-images-grid process-images">
@@ -100,7 +136,7 @@ const ProjectPage = () => {
 
             {/* Result Section */}
             <div className="project-section">
-              <h2 className="section-heading">Resultado</h2>
+              <h2 className="section-heading">{copy.projectPage.finalOutput}</h2>
               <p className="section-text">{project.result}</p>
               {/* Result Images - Full Width */}
               <div className="project-images-full">
@@ -122,7 +158,7 @@ const ProjectPage = () => {
         {/* Video Section (for motion/interactive projects) */}
         {project.videoUrl && (
           <div className="project-section">
-            <h2 className="section-heading">Ver Vídeo</h2>
+            <h2 className="section-heading">{copy.projectPage.video}</h2>
             <div className="project-video">
               <div className="video-placeholder">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -150,12 +186,12 @@ const ProjectPage = () => {
             </div>
             {project.slug === 'pyrenees' && (
               <p className="section-note">
-                Este cartaz utiliza realidade aumentada através da aplicação Artivive.
+                {copy.projectPage.notePyrenees}
               </p>
             )}
             {project.slug === 'mae-quero-ser-artista' && (
               <p className="section-note">
-                Instalação interativa controlada através de comando Xbox.
+                {copy.projectPage.noteMae}
               </p>
             )}
           </div>
@@ -164,7 +200,7 @@ const ProjectPage = () => {
         {/* Collaborators Section */}
         {project.collaborators && project.collaborators.length > 0 && (
           <div className="project-section">
-            <h2 className="section-heading">Créditos</h2>
+            <h2 className="section-heading">{copy.projectPage.credits}</h2>
             <ul className="credits-list">
               {project.collaborators.map((collaborator, index) => (
                 <li key={index}>{collaborator}</li>
@@ -179,7 +215,7 @@ const ProjectPage = () => {
         <div className="project-nav-links">
           {prevProject ? (
             <Link to={`/project/${prevProject.slug}`} className="project-nav-link prev">
-              <span className="nav-label">← Projeto anterior</span>
+              <span className="nav-label">{copy.projectPage.previous}</span>
               <span className="nav-title">{prevProject.title}</span>
             </Link>
           ) : (
@@ -188,7 +224,7 @@ const ProjectPage = () => {
           
           {nextProject ? (
             <Link to={`/project/${nextProject.slug}`} className="project-nav-link next">
-              <span className="nav-label">Próximo projeto →</span>
+              <span className="nav-label">{copy.projectPage.next}</span>
               <span className="nav-title">{nextProject.title}</span>
             </Link>
           ) : (
@@ -197,7 +233,7 @@ const ProjectPage = () => {
         </div>
         
         <Link to="/" className="back-to-projects">
-          Voltar aos projetos
+          {copy.projectPage.back}
         </Link>
       </nav>
     </main>

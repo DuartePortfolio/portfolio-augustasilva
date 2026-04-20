@@ -1,9 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../data/siteCopy';
 import './Footer.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { language } = useLanguage();
+  const copy = getCopy(language);
 
   return (
     <footer className="footer">
@@ -11,22 +15,22 @@ const Footer = () => {
         <div className="footer-content">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">Augusta Silva</Link>
-            <p className="footer-tagline">Designer gráfica · Porto, Portugal</p>
+            <p className="footer-tagline">{copy.footer.tagline}</p>
           </div>
           
           <nav className="footer-nav">
-            <Link to="/" className="footer-link">Work</Link>
-            <Link to="/about" className="footer-link">About</Link>
-            <Link to="/contact" className="footer-link">Contact</Link>
+            <Link to="/" className="footer-link">{copy.nav.work}</Link>
+            <Link to="/about" className="footer-link">{copy.nav.about}</Link>
+            <Link to="/contact" className="footer-link">{copy.nav.contact}</Link>
           </nav>
           
           <div className="footer-contact">
-            <a href="mailto:augustasilva@email.com" className="footer-link">
-              augustasilva@email.com
+            <a href="mailto:augusta.silva.design@gmail.com" className="footer-link">
+              augusta.silva.design@gmail.com
             </a>
             <div className="footer-social">
               <a 
-                href="https://instagram.com/augustasilva" 
+                href="https://instagram.com/gusmagarts" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -38,7 +42,7 @@ const Footer = () => {
                 </svg>
               </a>
               <a 
-                href="https://linkedin.com/in/augustasilva" 
+                href="https://www.linkedin.com/in/augusta-silva-design" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -55,7 +59,7 @@ const Footer = () => {
         
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © {currentYear} Augusta Silva. Todos os direitos reservados.
+            © {currentYear} Augusta Silva. {copy.footer.copyright}
           </p>
         </div>
       </div>

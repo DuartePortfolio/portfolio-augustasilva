@@ -150,6 +150,25 @@
   transition: color 0.2s ease;
 }
 
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.project-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+}
+
 .project-card-description {
   font-size: 0.9375rem;
   color: var(--color-text-secondary);

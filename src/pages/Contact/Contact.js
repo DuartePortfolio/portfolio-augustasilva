@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../data/siteCopy';
 import './Contact.css';
 
 const Contact = () => {
+  const { language } = useLanguage();
+  const copy = getCopy(language);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -19,8 +23,12 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Here you would typically send the form data to a server
-    console.log('Form submitted:', formData);
+    const subject = encodeURIComponent(language === 'pt' ? 'Contacto através do portfolio' : 'Contact through portfolio');
+    const body = encodeURIComponent(
+      `${language === 'pt' ? 'Nome' : 'Name'}: ${formData.name}\n${language === 'pt' ? 'Email' : 'Email'}: ${formData.email}\n\n${formData.message}`
+    );
+
+    window.location.href = `mailto:augusta.silva.design@gmail.com?subject=${subject}&body=${body}`;
     setIsSubmitted(true);
     setFormData({ name: '', email: '', message: '' });
   };
@@ -28,10 +36,8 @@ const Contact = () => {
   return (
     <main className="contact">
       <section className="contact-header">
-        <h1 className="contact-title">Contacto</h1>
-        <p className="contact-intro">
-          Aberta a oportunidades de estágio, trabalho em equipa e projetos freelance.
-        </p>
+        <h1 className="contact-title">{copy.contact.title}</h1>
+        <p className="contact-intro">{copy.contact.intro}</p>
       </section>
 
       <section className="contact-content">
@@ -39,30 +45,30 @@ const Contact = () => {
           {/* Left Column - Contact Info */}
           <div className="contact-info">
             <div className="contact-method">
-              <h2 className="contact-method-title">Email</h2>
+              <h2 className="contact-method-title">{copy.contact.emailTitle}</h2>
               <a 
-                href="mailto:augustasilva@email.com" 
+                href="mailto:augusta.silva.design@gmail.com" 
                 className="contact-method-link large"
               >
-                augustasilva@email.com
+                augusta.silva.design@gmail.com
               </a>
             </div>
 
             <div className="contact-method">
-              <h2 className="contact-method-title">Telemóvel</h2>
+              <h2 className="contact-method-title">{copy.contact.phoneTitle}</h2>
               <a 
-                href="tel:+351912345678" 
+                href="tel:+351914941486" 
                 className="contact-method-link"
               >
-                +351 912 345 678
+                +351 914 941 486
               </a>
             </div>
 
             <div className="contact-method">
-              <h2 className="contact-method-title">Redes Sociais</h2>
+              <h2 className="contact-method-title">{copy.contact.socialsTitle}</h2>
               <div className="social-links">
                 <a 
-                  href="https://instagram.com/augustasilva" 
+                  href="https://instagram.com/gusmagarts" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="social-link"
@@ -72,10 +78,10 @@ const Contact = () => {
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                   </svg>
-                  Instagram
+                  @gusmagarts
                 </a>
                 <a 
-                  href="https://linkedin.com/in/augustasilva" 
+                  href="https://www.linkedin.com/in/augusta-silva-design" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="social-link"
@@ -87,29 +93,18 @@ const Contact = () => {
                   </svg>
                   LinkedIn
                 </a>
-                <a 
-                  href="https://behance.net/augustasilva" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="social-link"
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
-                  </svg>
-                  Behance
-                </a>
               </div>
             </div>
 
             <div className="contact-method">
-              <h2 className="contact-method-title">Localização</h2>
+              <h2 className="contact-method-title">{copy.contact.locationTitle}</h2>
               <p className="contact-location">Porto, Portugal</p>
             </div>
           </div>
 
           {/* Right Column - Contact Form */}
           <div className="contact-form-wrapper">
-            <h2 className="form-title">Enviar mensagem</h2>
+            <h2 className="form-title">{copy.contact.formTitle}</h2>
             
             {isSubmitted ? (
               <div className="form-success">
@@ -117,18 +112,18 @@ const Contact = () => {
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                   <polyline points="22 4 12 14.01 9 11.01"></polyline>
                 </svg>
-                <p>Mensagem enviada com sucesso! Entrarei em contacto em breve.</p>
+                <p>{copy.contact.success}</p>
                 <button 
                   onClick={() => setIsSubmitted(false)}
                   className="form-reset-btn"
                 >
-                  Enviar outra mensagem
+                  {copy.contact.reset}
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="contact-form">
                 <div className="form-group">
-                  <label htmlFor="name" className="form-label">Nome</label>
+                  <label htmlFor="name" className="form-label">{copy.contact.nameLabel}</label>
                   <input
                     type="text"
                     id="name"
@@ -137,12 +132,12 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     className="form-input"
-                    placeholder="O seu nome"
+                    placeholder={copy.contact.namePlaceholder}
                   />
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="email" className="form-label">Email</label>
+                  <label htmlFor="email" className="form-label">{copy.contact.emailLabel}</label>
                   <input
                     type="email"
                     id="email"
@@ -151,12 +146,12 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     className="form-input"
-                    placeholder="seu.email@exemplo.com"
+                    placeholder={copy.contact.emailPlaceholder}
                   />
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="message" className="form-label">Mensagem</label>
+                  <label htmlFor="message" className="form-label">{copy.contact.messageLabel}</label>
                   <textarea
                     id="message"
                     name="message"
@@ -164,13 +159,13 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     className="form-textarea"
-                    placeholder="A sua mensagem..."
+                    placeholder={copy.contact.messagePlaceholder}
                     rows="5"
                   ></textarea>
                 </div>
 
                 <button type="submit" className="form-submit">
-                  Enviar mensagem
+                  {copy.contact.submit}
                 </button>
               </form>
             )}

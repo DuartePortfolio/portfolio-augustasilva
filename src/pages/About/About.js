@@ -1,21 +1,80 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../data/siteCopy';
 import './About.css';
 
 const About = () => {
-  const skills = [
-    'Editorial',
-    'Cartaz',
-    'Identidade Visual',
-    'Motion',
-    'Publicidade',
-  ];
+  const { language } = useLanguage();
+  const copy = getCopy(language);
+
+  const skills = language === 'pt'
+    ? ['Editorial', 'Cartaz', 'Identidade Visual', 'Motion', 'Publicidade']
+    : ['Editorial', 'Poster Design', 'Visual Identity', 'Motion', 'Advertising'];
+
+  const educationItems = language === 'pt'
+    ? [
+        {
+          year: '2022–2025',
+          title: 'Licenciatura em Design de Comunicação',
+          subtitle: 'ESMAD – Escola Superior de Media Artes e Design · Instituto Politécnico do Porto',
+        },
+      ]
+    : [
+        {
+          year: '2022–2025',
+          title: 'Bachelor’s degree in Communication Design',
+          subtitle: 'ESMAD – School of Media Arts and Design · Polytechnic Institute of Porto',
+        },
+      ];
+
+  const experienceItems = language === 'pt'
+    ? [
+        {
+          year: '2025',
+          title: 'Despertar Gondomar',
+          subtitle: 'Projeto freelance – Design editorial para campanha eleitoral',
+        },
+        {
+          year: '2024',
+          title: 'Estágio',
+          subtitle: 'Detalhes do estágio a adicionar',
+        },
+      ]
+    : [
+        {
+          year: '2025',
+          title: 'Despertar Gondomar',
+          subtitle: 'Freelance project – editorial design for an election campaign',
+        },
+        {
+          year: '2024',
+          title: 'Internship',
+          subtitle: 'Internship details to be added',
+        },
+      ];
+
+  const interdisciplinaryItems = language === 'pt'
+    ? [
+        {
+          year: '2024',
+          title: 'Product Development Project',
+          subtitle: 'Projeto interdisciplinar académico – Porto Design Factory',
+        },
+      ]
+    : [
+        {
+          year: '2024',
+          title: 'Product Development Project',
+          subtitle: 'Interdisciplinary academic project – Porto Design Factory',
+        },
+      ];
 
   return (
     <main className="about">
       <section className="about-header">
-        <h1 className="about-title">Augusta Silva</h1>
-        <p className="about-role">Designer gráfica</p>
+        <h1 className="about-title">{copy.about.title}</h1>
+        <p className="about-role">{copy.about.role}</p>
       </section>
 
       <section className="about-content">
@@ -23,22 +82,12 @@ const About = () => {
           {/* Left Column - Main Info */}
           <div className="about-main">
             <div className="about-intro">
-              <p>
-                Designer com experiência no desenvolvimento de projetos criativos, 
-                colaboração em equipa e adaptação a diferentes desafios. Procuro 
-                integrar uma equipa onde possa aprender e crescer, explorando a 
-                minha criatividade em respostas a necessidades reais.
-              </p>
-              <p>
-                Com formação em Design Gráfico e Multimédia, desenvolvi projetos 
-                que vão desde o design editorial e identidade visual até à 
-                publicidade e design de interação. Acredito que o bom design 
-                comunica com clareza e cria conexões significativas.
-              </p>
+              <p>{copy.about.intro1}</p>
+              <p>{copy.about.intro2}</p>
             </div>
 
             <div className="about-section">
-              <h2 className="about-section-title">Áreas de Trabalho</h2>
+              <h2 className="about-section-title">{copy.about.workAreasTitle}</h2>
               <ul className="skills-list">
                 {skills.map((skill, index) => (
                   <li key={index} className="skill-item">{skill}</li>
@@ -47,72 +96,97 @@ const About = () => {
             </div>
 
             <div className="about-section">
-              <h2 className="about-section-title">Experiência & Formação</h2>
+              <h2 className="about-section-title">{copy.about.educationTitle}</h2>
               <div className="experience-list">
-                <div className="experience-item">
-                  <span className="experience-year">2025</span>
-                  <div className="experience-content">
-                    <h3>Despertar Gondomar</h3>
-                    <p>Projeto Freelance – Design editorial para campanha eleitoral</p>
+                {educationItems.map((item) => (
+                  <div key={item.title} className="experience-item">
+                    <span className="experience-year">{item.year}</span>
+                    <div className="experience-content">
+                      <h3>{item.title}</h3>
+                      <p>{item.subtitle}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="experience-item">
-                  <span className="experience-year">2022–2025</span>
-                  <div className="experience-content">
-                    <h3>Licenciatura em Design Gráfico e Multimédia</h3>
-                    <p>ESMAD – Escola Superior de Media Artes e Design</p>
+                ))}
+              </div>
+            </div>
+
+            <div className="about-section">
+              <h2 className="about-section-title">{copy.about.experienceTitle}</h2>
+              <div className="experience-list">
+                {experienceItems.map((item) => (
+                  <div key={item.title} className="experience-item">
+                    <span className="experience-year">{item.year}</span>
+                    <div className="experience-content">
+                      <h3>{item.title}</h3>
+                      <p>{item.subtitle}</p>
+                    </div>
                   </div>
-                </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="about-section">
+              <h2 className="about-section-title">{copy.about.interdisciplinaryTitle}</h2>
+              <div className="experience-list">
+                {interdisciplinaryItems.map((item) => (
+                  <div key={item.title} className="experience-item">
+                    <span className="experience-year">{item.year}</span>
+                    <div className="experience-content">
+                      <h3>{item.title}</h3>
+                      <p>{item.subtitle}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
             <Link to="/" className="about-cta">
-              Ver projetos →
+              {copy.about.cta}
             </Link>
           </div>
 
           {/* Right Column - Contact Info */}
           <div className="about-sidebar">
             <div className="contact-block">
-              <h2 className="contact-block-title">Localização</h2>
+              <h2 className="contact-block-title">{copy.about.locationTitle}</h2>
               <p>Porto, Portugal</p>
             </div>
 
             <div className="contact-block">
-              <h2 className="contact-block-title">Email</h2>
-              <a href="mailto:augustasilva@email.com" className="contact-link">
-                augustasilva@email.com
+              <h2 className="contact-block-title">{copy.about.emailTitle}</h2>
+              <a href="mailto:augusta.silva.design@gmail.com" className="contact-link">
+                augusta.silva.design@gmail.com
               </a>
             </div>
 
             <div className="contact-block">
-              <h2 className="contact-block-title">Telemóvel</h2>
-              <a href="tel:+351912345678" className="contact-link">
-                +351 912 345 678
+              <h2 className="contact-block-title">{copy.about.phoneTitle}</h2>
+              <a href="tel:+351914941486" className="contact-link">
+                +351 914 941 486
               </a>
             </div>
 
             <div className="contact-block">
               <h2 className="contact-block-title">Instagram</h2>
               <a 
-                href="https://instagram.com/augustasilva" 
+                href="https://instagram.com/gusmagarts" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="contact-link"
               >
-                @augustasilva
+                @gusmagarts
               </a>
             </div>
 
             <div className="contact-block">
               <h2 className="contact-block-title">LinkedIn</h2>
               <a 
-                href="https://linkedin.com/in/augustasilva" 
+                href="https://www.linkedin.com/in/augusta-silva-design" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="contact-link"
               >
-                Augusta Silva
+                augusta-silva-design
               </a>
             </div>
           </div>

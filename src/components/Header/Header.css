@@ -37,6 +37,12 @@
   gap: 0.5rem;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .nav-link {
   color: var(--color-text-secondary);
   text-decoration: none;
@@ -56,13 +62,78 @@
   font-size: 0.875rem;
 }
 
+.language-toggle {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 0.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.language-toggle:hover {
+  border-color: var(--color-text-muted);
+}
+
+.language-toggle-indicator {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: calc(50% - 0.2rem);
+  height: calc(100% - 0.4rem);
+  border-radius: 999px;
+  background-color: var(--color-text);
+  transition: transform 0.25s ease;
+  z-index: 0;
+}
+
+.language-toggle-indicator.right {
+  transform: translateX(100%);
+}
+
+.language-toggle-label {
+  position: relative;
+  z-index: 1;
+  min-width: 2.15rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  text-align: center;
+  transition: color 0.2s ease;
+}
+
+.language-toggle-label:first-of-type {
+  margin-right: 0.1rem;
+}
+
+.language-toggle-label:last-of-type {
+  margin-left: 0.1rem;
+}
+
+.language-toggle-indicator.left ~ .language-toggle-label:first-of-type,
+.language-toggle-indicator.right ~ .language-toggle-label:last-of-type {
+  color: var(--color-background);
+}
+
 @media (max-width: 768px) {
   .header-container {
     padding: 1rem 1.5rem;
+    gap: 1rem;
   }
 
   .header-logo {
     font-size: 1rem;
+  }
+
+  .header-actions {
+    gap: 0.75rem;
   }
 
   .nav-link {
@@ -72,5 +143,11 @@
 
   .nav-separator {
     font-size: 0.75rem;
+  }
+
+  .language-toggle-label {
+    min-width: 1.9rem;
+    padding: 0.25rem 0.45rem;
+    font-size: 0.7rem;
   }
 }

@@ -7,8 +7,9 @@ export const projects = [
     type: 'Identidade Visual · Projeto académico',
     role: 'Design de identidade',
     imageFolder: 'Inesis',
-    thumbnailFileName: 'inesis5.jpg',
+    thumbnailFileName: '3 outdoors in 1.png',
     yearLabel: '2024/2025',
+    technologies: ['Illustrator', 'Photoshop'],
     shortDescription: 'Este projeto consiste no desenvolvimento de uma identidade para uma marca de golfe, que acompanhe uma linguagem mais modernizada, de modo a trazer um publico mais jovem e variado para o desporto, sem deixar de parte a história e tradição associada a este desporto.',
     context: 'Contexto: Identidade visual da submarca Inesis, pertencente à Dechatlon',
     contentSections: [
@@ -127,6 +128,15 @@ export const projects = [
     thumbnail: '/img/inesis-thumb.jpg',
     videoUrl: null,
     collaborators: [],
+    translations: {
+      en: {
+        category: 'Visual Identity',
+        type: 'Visual Identity · Academic project',
+        role: 'Identity design',
+        shortDescription: 'This project develops a visual identity for a golf brand, with a more modern language to attract a younger and more diverse audience while keeping the history and tradition of the sport.',
+        context: 'Context: Visual identity for Inesis, a Decathlon sub-brand',
+      },
+    },
   },
   {
     slug: 'time-out-porto',
@@ -138,6 +148,7 @@ export const projects = [
     imageFolder: 'TimeOut',
     thumbnailFileName: '1-01.jpg',
     yearLabel: '2023/24',
+    technologies: ['Illustrator', 'InDesign', 'Photoshop'],
     shortDescription: 'Este projeto consiste no redesign da revista Time Out Porto, abordando uma linguagem diferente da utilizada na revista.',
     context: 'Contexto: Redeisgn de editorial',
     contentSections: [
@@ -239,6 +250,15 @@ export const projects = [
     thumbnail: '/img/timeout-thumb.jpg',
     videoUrl: null,
     collaborators: [],
+    translations: {
+      en: {
+        category: 'Editorial',
+        type: 'Editorial · Academic project',
+        role: 'Editorial design',
+        shortDescription: 'This project consists of redesigning Time Out Porto magazine with a different visual language from the original publication.',
+        context: 'Context: Editorial redesign',
+      },
+    },
   },
   {
     slug: 'heinz-to-die-for',
@@ -250,6 +270,7 @@ export const projects = [
     imageFolder: 'Heinz',
     thumbnailFileName: 'Heinz_ToDieFor_03Posters.jpg',
     yearLabel: '2024',
+    technologies: ['Illustrator', 'Photoshop'],
     shortDescription: 'Este projeto consiste no desenvolvimento de uma campanha publicitária para a marca Heinz, seguindo a linguagem atual da marca.',
     context: 'Contexto: Campanha publicitaria para ketchup da marca Heinz',
     contentSections: [
@@ -330,6 +351,15 @@ export const projects = [
     thumbnail: '/img/heinz-thumb.jpg',
     videoUrl: null,
     collaborators: [],
+    translations: {
+      en: {
+        category: 'Advertising',
+        type: 'Advertising · Academic project',
+        role: 'Art direction',
+        shortDescription: 'This project develops an advertising campaign for the Heinz brand, following its current visual language.',
+        context: 'Context: Advertising campaign for Heinz ketchup',
+      },
+    },
   },
   {
     slug: '25-feira-vinho-verde',
@@ -341,6 +371,7 @@ export const projects = [
     imageFolder: 'Feira Vinho',
     thumbnailFileName: 'post insta-01.jpg',
     yearLabel: '2023',
+    technologies: ['Illustrator', 'Photoshop'],
     shortDescription: 'Este projeto consiste no desenvolvimento de cartazes de divulgação da 25ª Feira do vinho verde, do Lavrador, Gastronomia e Artesanato, através da criação de três cartazes.',
     context: 'Contexto: Divulgação de evento',
     contentSections: [
@@ -441,6 +472,15 @@ export const projects = [
     thumbnail: '/img/vinho-thumb.jpg',
     videoUrl: null,
     collaborators: [],
+    translations: {
+      en: {
+        category: 'Poster design',
+        type: 'Poster design · Academic project',
+        role: 'Poster design',
+        shortDescription: 'This project develops a set of posters to promote the 25th Feira do Vinho Verde, do Lavrador, Gastronomy and Crafts.',
+        context: 'Context: Event promotion',
+      },
+    },
   },
   {
     slug: 'mae-quero-ser-artista',
@@ -452,6 +492,7 @@ export const projects = [
     imageFolder: 'MaeQueroSerArtista',
     thumbnailFileName: 'mae quero ser.jpg.png',
     yearLabel: '2024/25',
+    technologies: ['Illustrator', 'TouchDesigner'],
     shortDescription: 'Projeto de design de interação e comunicação para evento cultural.',
     context: 'Contexto: Instalação interativa em colaboração com Andreia Cruz, Beatriz Ferreira e Sergio Giráldez',
     contentSections: [
@@ -526,6 +567,15 @@ export const projects = [
     thumbnail: '/img/mae-thumb.jpg',
     videoUrl: null,
     collaborators: ['Andreia Cruz', 'Beatriz Ferreira', 'Sergio Giráldez'],
+    translations: {
+      en: {
+        category: 'Interaction Design',
+        type: 'Interaction Design · Academic project',
+        role: 'Interaction design and art direction',
+        shortDescription: 'Interaction and communication design project for a cultural event.',
+        context: 'Context: Interactive installation in collaboration with Andreia Cruz, Beatriz Ferreira and Sergio Giráldez',
+      },
+    },
   },
   {
     slug: 'pyrenees',
@@ -537,6 +587,7 @@ export const projects = [
     imageFolder: 'Pyreenes',
     thumbnailFileName: 'ezgif.com-video-to-gif-converter (2).gif',
     yearLabel: '2022/23',
+    technologies: ['After Effects', 'Illustrator'],
     shortDescription: 'Este projeto consiste no desenvolvimento de um cartaz animado com base num padrão de azulejo',
     context: 'Contexto: Cartaz animado',
     contentSections: [
@@ -622,6 +673,15 @@ export const projects = [
     thumbnail: '/img/pyrenees-thumb.jpg',
     videoUrl: null,
     collaborators: [],
+    translations: {
+      en: {
+        category: 'Poster design',
+        type: 'Animated Poster · Academic project',
+        role: 'Poster design and motion',
+        shortDescription: 'This project develops an animated poster based on a tile pattern.',
+        context: 'Context: Animated poster',
+      },
+    },
   },
   {
     slug: 'baskerville',
@@ -633,6 +693,7 @@ export const projects = [
     imageFolder: 'Baskerville',
     thumbnailFileName: 'Untitled-2-01.jpg',
     yearLabel: '2022/23',
+    technologies: ['InDesign', 'Photoshop'],
     shortDescription: 'Este projeto consiste no desenvolvimento de um espécimen tipográfico para a tipografia Baskerville.',
     context: 'Contexto: Espécimen Tipográfico',
     contentSections: [
@@ -729,11 +790,24 @@ export const projects = [
     thumbnail: '/img/baskerville-thumb.jpg',
     videoUrl: null,
     collaborators: [],
+    translations: {
+      en: {
+        category: 'Editorial',
+        type: 'Typographic specimen · Academic project',
+        role: 'Editorial design',
+        shortDescription: 'This project develops a typographic specimen for the Baskerville typeface.',
+        context: 'Context: Typographic specimen',
+      },
+    },
   },
 ];
 
 export const getProjectBySlug = (slug) => {
   return projects.find(project => project.slug === slug);
+};
+
+export const getLocalizedProjectField = (project, language, field) => {
+  return project?.translations?.[language]?.[field] ?? project?.[field];
 };
 
 export const getAdjacentProjects = (slug) => {
